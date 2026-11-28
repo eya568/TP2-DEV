@@ -1,2 +1,8 @@
 fastapi
 unicorn[standard]
+pytest
+httpx
+pytest
+pytest-cov
+httpx
+pylint
