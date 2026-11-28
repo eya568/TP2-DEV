@@ -1,36 +1,61 @@
+# TP3 - Continuous Integration
 
-# TP2 - Application FastAPI
+## Description
 
-Première application Python avec FastAPI exposant une route GET `/`.
+This project introduces Continuous Integration (CI)
+for a FastAPI application using GitHub Actions.
 
-## 1. Lancer l'application
+## Features
 
-Installer les dépendances :
+- Addition endpoint.
+- Subtraction endpoint.
+- Automated unit tests using Pytest.
+- Code coverage calculation using pytest-cov.
+- Code quality analysis using Pylint.
 
-```bash
+## Technologies
+
+- Python 3.10
+- FastAPI
+- Pytest
+- HTTPX
+- pytest-cov
+- Pylint
+- GitHub Actions
+
+## Run the application
+
+Install dependencies:
+
 pip install -r requirements.txt
-```
 
-Lancer le serveur :
+Start the application:
 
-```bash
 uvicorn main:app --reload
-```
 
-## 2. Tester l'application
+## Run unit tests
 
-Ouvrir http://127.0.0.1:8000/ dans un navigateur.
+pytest -v
 
-Résultat attendu :
+## Calculate code coverage
 
-```json
-{
-  "message": "it works !"
-}
-```
+pytest -v --cov=main --cov-report=term-missing
 
-On peut également tester l'application via la documentation interactive :
-http://127.0.0.1:8000/docs
+## Generate HTML coverage report
 
-Cliquer sur `GET /`, puis `Try it out` et `Execute`.
-La réponse doit avoir le statut HTTP `200 OK`.
+pytest --cov=main --cov-report=html
+
+## Analyze code quality
+
+pylint main.py
+
+## Continuous Integration
+
+GitHub Actions automatically executes:
+
+1. Pylint code quality analysis.
+2. Unit tests.
+3. Code coverage calculation.
+
+JUnit XML and coverage reports are saved
+as workflow artifacts.
